@@ -1,4 +1,5 @@
 export enum InternalServiceMessage{
+    EventRouteServiceStarted="Start Event Route Service",
     RabbitMQModuleTitle="RabbitMQ module: ",
     RabbitMQConnectionError= RabbitMQModuleTitle   + "Missing connection object",
     RabbitMQErrorDefinedString=RabbitMQModuleTitle +"RabbitMQ connection string is not configured",

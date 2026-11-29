@@ -33,6 +33,7 @@ async function CreateRabbitMQConnection(): Promise<boolean> {
         return false;
     } 
    }catch(err:unknown){
+        console.error(err)
         LoggerUtils.generateException(`${InternalServiceMessage.RabbitMQCreateChannelError} ${String(err)}`,rabbitMQService);
         return false;
    }
@@ -46,7 +47,7 @@ export async function initRabbitMQConnection(): Promise<boolean> {
     const connected = await CreateRabbitMQConnection();
           connected ? LoggerUtils.ShowInfo(InternalServiceMessage.RabbitMQConnectionSuccess)
                     : LoggerUtils.ShowError(InternalServiceMessage.RabbitMQConnectionError, rabbitMQService);
-    return connected;
+    return connected;  
 }
 
 /**
@@ -55,7 +56,6 @@ export async function initRabbitMQConnection(): Promise<boolean> {
 export async function CreateExchange(config: IExchangeConfig[]): Promise<void> {
     try {
       if (Array.isArray(config) && channel){
-
         await Promise.all(config.map(async ({ exchange, type, arguments: args, queues }) => {
             await channel!.assertExchange(exchange, type, args);
             await Promise.all(queues.map(async (queue) => {
